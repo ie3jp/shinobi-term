@@ -1,18 +1,9 @@
 import SwiftData
-import SwiftTerm
 import SwiftUI
 
-// MARK: - ANSI Sequences
-
-private enum ANSI {
-    static let arrowUp = Data([0x1B, 0x5B, 0x41])
-    static let arrowDown = Data([0x1B, 0x5B, 0x42])
-    static let tmuxPrefix = Data([0x02])
-}
-
-// MARK: - Terminal Container
-
 struct TerminalContainerView: View {
+    private static let readRefreshDelay: Duration = .seconds(1)
+
     let session: SSHSession
     let profileName: String
     var tmuxSession: String?
@@ -32,12 +23,7 @@ struct TerminalContainerView: View {
 
     // Read mode
     @State private var isReadMode = false
-    @State private var isInCopyMode = false
-    @State private var scrollLinesFromBottom = 0
-
-    // Zoom
-    @State private var terminalScale: CGFloat = 1.0
-    @State private var terminalOffset: CGSize = .zero
+    @StateObject private var readLoader: ReadModeLoader
 
     // Terminal
     @State private var inputText = ""
@@ -49,6 +35,21 @@ struct TerminalContainerView: View {
     @State private var isLoadingUsage = false
     @State private var claudeUsageError: String?
 
+    init(
+        session: SSHSession,
+        profileName: String,
+        tmuxSession: String? = nil,
+        initialCommand: String? = nil,
+        fontName: String = "Menlo"
+    ) {
+        self.session = session
+        self.profileName = profileName
+        self.tmuxSession = tmuxSession
+        self.initialCommand = initialCommand
+        self.fontName = fontName
+        _readLoader = StateObject(wrappedValue: ReadModeLoader(session: session))
+    }
+
     var body: some View {
         GeometryReader { _ in
             VStack(spacing: 0) {
@@ -57,30 +58,16 @@ struct TerminalContainerView: View {
                 ZStack {
                     ShinobiTerminalView(
                         session: session,
+                        handle: readLoader.terminal,
                         fontName: fontName,
                         fontSize: settings.fontSize,
                         scrollbackLines: settings.scrollbackLines,
                         hapticFeedback: settings.hapticFeedback,
                         autoFocus: false
                     )
-                    .scaleEffect(terminalScale)
-                    .offset(terminalOffset)
 
                     if isReadMode {
-                        ScrollOverlayView(
-                            isZoomed: terminalScale > 1.0,
-                            onScroll: { handleScrollGesture(lines: $0) },
-                            onScrollEnded: { handleScrollEnded() },
-                            onPinch: { handlePinchGesture(scale: $0) },
-                            onZoomPan: { handleZoomPan(translation: $0) },
-                            onDoubleTap: { resetZoom() }
-                        )
-
-                        VStack {
-                            Spacer()
-                            readModeControls
-                        }
-                        .padding(.bottom, 8)
+                        ReadModeView(loader: readLoader, fontName: fontName)
                     }
 
                     if isClaudeUsageVisible {
@@ -112,7 +99,8 @@ struct TerminalContainerView: View {
                 InputBarView(
                     text: $inputText,
                     isFocused: $isInputFocused,
-                    onSend: { sendInputText() }
+                    onSend: { submitInput(pressEnter: true) },
+                    onPasteOnly: { submitInput(pressEnter: false) }
                 )
             }
         }
@@ -179,182 +167,43 @@ struct TerminalContainerView: View {
         }
     }
 
-    // MARK: - Read Mode Controls
+    // MARK: - Read Mode
 
-    private var readModeControls: some View {
-        VStack(spacing: 8) {
-            // Font size controls
-            HStack(spacing: 12) {
-                Button {
-                    if settings.fontSize > 8 { settings.fontSize -= 1 }
-                } label: {
-                    Image(systemName: "textformat.size.smaller")
-                        .font(.system(size: 14))
-                        .foregroundStyle(
-                            settings.fontSize <= 8 ? Color("textTertiary") : Color("textPrimary")
-                        )
-                }
-                .disabled(settings.fontSize <= 8)
-
-                Text("\(Int(settings.fontSize))px")
-                    .font(.system(size: 11, weight: .medium, design: .monospaced))
-                    .foregroundStyle(Color("textMuted"))
-                    .monospacedDigit()
-                    .frame(minWidth: 32)
-
-                Button {
-                    if settings.fontSize < 32 { settings.fontSize += 1 }
-                } label: {
-                    Image(systemName: "textformat.size.larger")
-                        .font(.system(size: 14))
-                        .foregroundStyle(
-                            settings.fontSize >= 32 ? Color("textTertiary") : Color("textPrimary")
-                        )
-                }
-                .disabled(settings.fontSize >= 32)
-            }
-
-            // Zoom controls
-            HStack(spacing: 16) {
-                Button {
-                    withAnimation(.easeInOut(duration: 0.2)) {
-                        terminalScale = max(1.0, terminalScale - 0.5)
-                        if terminalScale <= 1.0 { terminalOffset = .zero }
-                    }
-                } label: {
-                    Image(systemName: "minus.magnifyingglass")
-                        .font(.system(size: 16))
-                        .foregroundStyle(
-                            terminalScale <= 1.0 ? Color("textTertiary") : Color("textPrimary")
-                        )
-                }
-                .disabled(terminalScale <= 1.0)
-
-                if terminalScale > 1.0 {
-                    Text("\(Int(terminalScale * 100))%")
-                        .font(.system(size: 11, weight: .medium, design: .monospaced))
-                        .foregroundStyle(Color("textMuted"))
-                }
-
-                Button {
-                    withAnimation(.easeInOut(duration: 0.2)) {
-                        terminalScale = min(4.0, terminalScale + 0.5)
-                    }
-                } label: {
-                    Image(systemName: "plus.magnifyingglass")
-                        .font(.system(size: 16))
-                        .foregroundStyle(
-                            terminalScale >= 4.0 ? Color("textTertiary") : Color("textPrimary")
-                        )
-                }
-                .disabled(terminalScale >= 4.0)
-            }
-        }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 10)
-        .background(.ultraThinMaterial)
-        .cornerRadius(12)
-    }
-
-    // MARK: - tmux Copy Mode
-
-    private func enterCopyMode() {
-        guard tmuxSession != nil, !isInCopyMode else { return }
-        session.send(ANSI.tmuxPrefix)
-        session.send(Data("[".utf8))
-        isInCopyMode = true
-    }
-
-    private func exitCopyMode() {
-        guard tmuxSession != nil, isInCopyMode else { return }
-        session.send(Data("q".utf8))
-        isInCopyMode = false
-    }
-
-    private func returnToLiveView() {
-        exitCopyMode()
-        scrollLinesFromBottom = 0
-    }
-
-    // MARK: - Zoom
-
-    private func resetZoom() {
-        withAnimation(.easeInOut(duration: 0.2)) {
-            terminalScale = 1.0
-            terminalOffset = .zero
+    private func toggleReadMode() {
+        isReadMode.toggle()
+        guard isReadMode else { return }
+        isInputFocused = false
+        Task {
+            let target = await activeTmuxTarget()
+            readLoader.start(source: target.map { .tmux(target: $0) } ?? .terminal)
         }
     }
 
-    private func handlePinchGesture(scale: CGFloat) {
-        let newScale = terminalScale * scale
-        terminalScale = max(1.0, min(4.0, newScale))
-        if terminalScale <= 1.0 {
-            terminalOffset = .zero
-        }
-    }
-
-    private func handleZoomPan(translation: CGPoint) {
-        guard terminalScale > 1.0 else { return }
-        terminalOffset = CGSize(
-            width: terminalOffset.width + translation.x,
-            height: terminalOffset.height + translation.y
-        )
-    }
-
-    // MARK: - Scroll
-
-    private func handleScrollGesture(lines: Int) {
-        guard tmuxSession != nil else { return }
-        if !isInCopyMode {
-            enterCopyMode()
-        }
-        scrollLinesFromBottom = max(0, scrollLinesFromBottom + lines)
-        let key = lines > 0 ? ANSI.arrowUp : ANSI.arrowDown
-        for _ in 0..<abs(lines) {
-            session.send(key)
-        }
-    }
-
-    private func handleScrollEnded() {
-        if scrollLinesFromBottom <= 0, isInCopyMode {
-            exitCopyMode()
-        }
+    /// `tmuxSession` is the profile's last attached session and is passed even
+    /// when the user opened a plain shell, so it only counts while the terminal
+    /// shows an alternate screen (tmux draws on one) and the session exists.
+    private func activeTmuxTarget() async -> String? {
+        guard let name = tmuxSession,
+              readLoader.terminal.isAlternateScreen,
+              await TmuxService.hasSession(name, session: session)
+        else { return nil }
+        return TmuxCommands.target(session: name)
     }
 
     // MARK: - Input
 
-    private func sendInputText() {
-        let text = inputText.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { return }
+    private func submitInput(pressEnter: Bool) {
+        let text = inputText
+        guard !PasteComposer.prepare(text).isEmpty else { return }
         inputText = ""
         isInputFocused = false
 
-        if isInCopyMode, tmuxSession != nil {
-            returnToLiveView()
-            Task {
-                try? await Task.sleep(for: .milliseconds(300))
-                session.send(text)
-                try? await Task.sleep(for: .milliseconds(50))
-                session.send(Data([0x0D]))
-            }
-        } else {
-            Task {
-                session.send(text)
-                try? await Task.sleep(for: .milliseconds(50))
-                session.send(Data([0x0D]))
-            }
-        }
-    }
-
-    // MARK: - Mode Toggle
-
-    private func toggleReadMode() {
-        isReadMode.toggle()
-        if isReadMode {
-            scrollLinesFromBottom = 0
-        } else {
-            returnToLiveView()
-            resetZoom()
+        Task {
+            let sender = InputSender(session: session, tmuxTarget: await activeTmuxTarget())
+            await sender.send(text, submit: pressEnter)
+            guard isReadMode else { return }
+            try? await Task.sleep(for: Self.readRefreshDelay)
+            readLoader.refresh()
         }
     }
 

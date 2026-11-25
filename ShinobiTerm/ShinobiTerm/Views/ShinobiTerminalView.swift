@@ -21,10 +21,27 @@ class BottomAnchoredTerminalView: TerminalView {
     }
 }
 
+// MARK: - Terminal Handle
+
+@MainActor
+final class TerminalHandle {
+    weak var view: TerminalView?
+
+    var isAlternateScreen: Bool {
+        view?.getTerminal().isCurrentBufferAlternate ?? false
+    }
+
+    func normalBufferText() -> String {
+        guard let terminal = view?.getTerminal() else { return "" }
+        return String(decoding: terminal.getBufferAsData(kind: .normal), as: UTF8.self)
+    }
+}
+
 // MARK: - ShinobiTerminalView
 
 struct ShinobiTerminalView: UIViewRepresentable {
     let session: SSHSession
+    var handle: TerminalHandle?
     var fontName: String = "Menlo"
     var fontSize: CGFloat = 14
     var scrollbackLines: Int = 10000
@@ -53,6 +70,7 @@ struct ShinobiTerminalView: UIViewRepresentable {
 
         context.coordinator.terminalView = terminalView
         context.coordinator.setupDataReceiver()
+        handle?.view = terminalView
 
         return terminalView
     }

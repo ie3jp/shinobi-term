@@ -13,6 +13,8 @@ struct TmuxAttachView: View {
 
     @State private var selectedProfileId: String
     @State private var sessions: [TmuxSession] = []
+    @State private var previews: [String: [String]] = [:]
+    @State private var listError: String?
     @State private var manualSessionName = ""
     @State private var isLoading = true
     @State private var isConnecting = false
@@ -53,6 +55,7 @@ struct TmuxAttachView: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 20)
             }
+            .refreshable { await refreshSessions() }
         }
         .background(Color("bgPage"))
         .navigationTitle("tmux_sessions")
@@ -157,60 +160,26 @@ struct TmuxAttachView: View {
             sectionLabel("// active_sessions")
 
             if sessions.isEmpty {
-                HStack {
-                    Spacer()
-                    Text("no tmux sessions found")
-                        .font(.system(size: 13, design: .monospaced))
-                        .foregroundStyle(Color("textMuted"))
-                    Spacer()
-                }
-                .padding(.vertical, 20)
+                Text(listError.map { "couldn't list sessions: \($0)" } ?? "no tmux sessions found")
+                    .font(.system(size: 13, design: .monospaced))
+                    .foregroundStyle(listError == nil ? Color("textMuted") : Color("redError"))
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 20)
             } else {
+                let now = Date()
                 VStack(spacing: 8) {
                     ForEach(sessions) { session in
-                        sessionRow(session)
+                        TmuxSessionRow(
+                            session: session,
+                            preview: previews[session.sessionID],
+                            now: now,
+                            onAttach: { attachToSession(session.name) }
+                        )
                     }
                 }
             }
         }
-    }
-
-    private func sessionRow(_ session: TmuxSession) -> some View {
-        Button {
-            attachToSession(session.name)
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "square.grid.2x2")
-                    .font(.system(size: 16))
-                    .foregroundStyle(Color("greenPrimary"))
-                    .frame(width: 36, height: 36)
-                    .background(Color("bgElevated"))
-                    .cornerRadius(6)
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(session.name)
-                        .font(.system(size: 14, weight: .medium, design: .monospaced))
-                        .foregroundStyle(Color("textPrimary"))
-                    Text("\(session.windowCount) window\(session.windowCount == 1 ? "" : "s") · \(session.isAttached ? "attached" : "detached")")
-                        .font(.system(size: 11, design: .monospaced))
-                        .foregroundStyle(Color("textMuted"))
-                }
-
-                Spacer()
-
-                Circle()
-                    .fill(session.isAttached ? Color("greenPrimary") : Color("textMuted"))
-                    .frame(width: 8, height: 8)
-            }
-            .padding(12)
-            .background(Color("bgSurface"))
-            .cornerRadius(8)
-            .overlay(
-                RoundedRectangle(cornerRadius: 8)
-                    .stroke(Color("borderPrimary"), lineWidth: 1)
-            )
-        }
-        .buttonStyle(.plain)
     }
 
     // MARK: - Manual Attach
@@ -264,6 +233,8 @@ struct TmuxAttachView: View {
         guard profile.profileId != selectedProfileId else { return }
         selectedProfileId = profile.profileId
         sessions = []
+        previews = [:]
+        listError = nil
         isLoading = true
         connectionError = nil
         Task {
@@ -289,19 +260,40 @@ struct TmuxAttachView: View {
             return
         }
 
-        try? await Task.sleep(for: .seconds(2))
-        sessions = await TmuxService.listSessions(session: session)
+        await loadSessions(from: session)
         isLoading = false
     }
 
     private func refreshSessions() async {
-        guard let profile = currentProfile else { return }
-        isLoading = true
-        let profileId = profile.profileId
-        if let session = connectionManager.sessions[profileId] {
-            sessions = await TmuxService.listSessions(session: session)
+        guard let profile = currentProfile,
+              let session = connectionManager.sessions[profile.profileId]
+        else { return }
+        await loadSessions(from: session)
+    }
+
+    private func loadSessions(from session: SSHSession) async {
+        do {
+            sessions = try await listWithOneRetry(session)
+            listError = nil
+        } catch {
+            sessions = []
+            previews = [:]
+            listError = error.localizedDescription
+            return
         }
         isLoading = false
+        if let fetched = try? await TmuxService.fetchPreviews(session: session) {
+            previews = fetched
+        }
+    }
+
+    private func listWithOneRetry(_ session: SSHSession) async throws -> [TmuxSession] {
+        do {
+            return try await TmuxService.listSessions(session: session)
+        } catch {
+            try? await Task.sleep(for: .seconds(1))
+            return try await TmuxService.listSessions(session: session)
+        }
     }
 
     private func attachToSession(_ sessionName: String) {
@@ -314,7 +306,7 @@ struct TmuxAttachView: View {
         profile.lastTmuxSession = sessionName
         try? modelContext.save()
 
-        tmuxCommand = "tmux a -t \(sessionName) 2>/dev/null || tmux new -s \(sessionName)\n"
+        tmuxCommand = TmuxService.attachCommand(sessionName: sessionName)
 
         if session.state == .connected {
             activeSession = session

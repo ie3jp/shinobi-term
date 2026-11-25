@@ -2,70 +2,59 @@ import Citadel
 import Foundation
 import NIO
 
-struct TmuxSession: Identifiable {
-    let id: String
-    let name: String
-    let windowCount: Int
-    let isAttached: Bool
-    let createdAt: String
-    let activityAt: TimeInterval
+enum RemoteExecError: LocalizedError {
+    case notConnected
+    case unexpectedOutput
 
-    private static let delimiter = "@@"
-
-    static func parseFormatted(_ line: String) -> TmuxSession? {
-        let fields = line.components(separatedBy: delimiter)
-        guard fields.count >= 5 else { return nil }
-
-        let name = String(fields[0])
-        guard !name.isEmpty else { return nil }
-
-        let windowCount = Int(fields[1]) ?? 1
-        let isAttached = (Int(fields[2]) ?? 0) > 0
-        let activityAt = TimeInterval(fields[3]) ?? 0
-        let createdTimestamp = TimeInterval(fields[4]) ?? 0
-
-        let createdAt: String
-        if createdTimestamp > 0 {
-            let date = Date(timeIntervalSince1970: createdTimestamp)
-            let formatter = DateFormatter()
-            formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-            createdAt = formatter.string(from: date)
-        } else {
-            createdAt = ""
+    var errorDescription: String? {
+        switch self {
+        case .notConnected: return "SSH connection is not open"
+        case .unexpectedOutput: return "unexpected output from tmux"
         }
+    }
+}
 
-        return TmuxSession(
-            id: name,
-            name: name,
-            windowCount: windowCount,
-            isAttached: isAttached,
-            createdAt: createdAt,
-            activityAt: activityAt
-        )
+extension SSHSession {
+    /// Runs a command on a separate exec channel of the existing connection, so
+    /// it never touches the interactive PTY and needs no new authentication.
+    func run(_ command: String) async throws -> String {
+        guard let client else { throw RemoteExecError.notConnected }
+        var buffer = try await client.executeCommand(command)
+        return buffer.readString(length: buffer.readableBytes) ?? ""
     }
 }
 
 struct TmuxService {
+    static let previewLineCount = 4
+
     @MainActor
-    static func listSessions(session: SSHSession) async -> [TmuxSession] {
-        guard let client = session.client else {
-            return []
+    static func listSessions(session: SSHSession) async throws -> [TmuxSession] {
+        let output = try await session.run(TmuxCommands.listSessions())
+        return TmuxCommands.parseSessions(output)
+    }
+
+    @MainActor
+    static func fetchPreviews(session: SSHSession) async throws -> [String: [String]] {
+        let output = try await session.run(TmuxCommands.previews())
+        return TmuxCommands.parsePreviews(output, lineCount: previewLineCount)
+    }
+
+    @MainActor
+    static func hasSession(_ name: String, session: SSHSession) async -> Bool {
+        (try? await session.run(TmuxCommands.hasSession(name))) != nil
+    }
+
+    @MainActor
+    static func capture(target: String, historyLines: Int, session: SSHSession) async throws -> TmuxCapture {
+        let output = try await session.run(TmuxCommands.capture(target: target, historyLines: historyLines))
+        guard let capture = TmuxCommands.parseCapture(output) else {
+            throw RemoteExecError.unexpectedOutput
         }
+        return capture
+    }
 
-        do {
-            let cmd = "bash -lc 'tmux ls -F \"#{session_name}@@#{session_windows}@@#{session_attached}@@#{session_activity}@@#{session_created}\"' 2>/dev/null || true"
-            var buffer = try await client.executeCommand(cmd)
-            let output = buffer.readString(length: buffer.readableBytes) ?? ""
-
-            let sessions: [TmuxSession] = output.split(separator: "\n").compactMap { line in
-                let lineStr = String(line).trimmingCharacters(in: .whitespacesAndNewlines)
-                guard !lineStr.isEmpty else { return nil }
-                return TmuxSession.parseFormatted(lineStr)
-            }
-
-            return sessions.sorted { $0.activityAt > $1.activityAt }
-        } catch {
-            return []
-        }
+    static func attachCommand(sessionName: String) -> String {
+        let quoted = ShellQuote.single(sessionName)
+        return "tmux a -t \(quoted) 2>/dev/null || tmux new -s \(quoted)\n"
     }
 }

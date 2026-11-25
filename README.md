@@ -31,9 +31,10 @@ Leave Claude Code running in tmux on your Mac. Pick up where you left off from a
 
 ## Features
 
-- **One-tap tmux attach** — Browse sessions sorted by last activity, select, and connect instantly
+- **One-tap tmux attach** — Browse sessions sorted by last activity with a preview of each screen, the running command and pane title, then connect instantly
 - **Claude Usage monitor** — Check API usage (session / weekly) via OAuth, displayed as color-coded overlay
-- **Read mode** — Scroll, pan, and pinch-zoom terminal output with font size control
+- **Read mode** — Scroll back through the whole tmux history (re-wrapped to your screen width, colors kept), with font size, pinch, and wrap controls
+- **Multi-line input** — Long prompts are sent as one bracketed paste, so newlines never submit early; paste without sending to review first
 - **CJK-first rendering** — Japanese, Chinese, and Korean text displays correctly (Menlo + Hiragino Sans fallback)
 - **Extended keyboard** — Ctrl, Alt, Esc, Tab, arrow keys + expandable multi-line input bar
 - **SSH key auth** — Generate Ed25519 keys on-device; private keys stored in iOS Keychain
@@ -109,6 +110,7 @@ ShinobiTerm/ShinobiTerm/
 ├── ContentView.swift                 # Root view
 ├── Models/
 │   ├── ConnectionProfile.swift       # Connection profiles (SwiftData)
+│   ├── TmuxSession.swift             # tmux session list entry
 │   ├── AppSettings.swift             # App settings
 │   └── ClaudeUsage.swift             # Claude API usage metrics
 ├── Views/
@@ -119,7 +121,8 @@ ShinobiTerm/ShinobiTerm/
 │   ├── ShinobiTerminalView.swift     # SwiftTerm wrapper
 │   ├── ExtraKeysView.swift           # Extended keyboard
 │   ├── InputBarView.swift            # Multi-line input bar
-│   ├── ScrollOverlayView.swift       # Read mode gesture overlay
+│   ├── ReadModeView.swift            # Read mode history viewer
+│   ├── TmuxSessionRow.swift          # tmux session row with preview
 │   ├── ClaudeUsageOverlayView.swift  # Claude usage display
 │   ├── SSHKeyManagementView.swift    # SSH key management
 │   └── SettingsView.swift            # Settings
@@ -127,7 +130,12 @@ ShinobiTerm/ShinobiTerm/
     ├── SSHSession.swift              # Citadel SSH + PTY
     ├── SSHConnectionManager.swift    # Session lifecycle
     ├── SSHKeyService.swift           # Ed25519 keygen + Keychain
-    ├── TmuxService.swift             # tmux ls / attach
+    ├── TmuxService.swift             # tmux ls / previews / capture over exec channels
+    ├── TmuxCommands.swift            # tmux command builders and output parsers
+    ├── ReadModeLoader.swift          # Read mode history paging
+    ├── ANSIText.swift                # SGR colors → AttributedString
+    ├── PasteComposer.swift           # Input sanitizing and bracketed paste
+    ├── InputSender.swift             # Sends input via tmux paste-buffer or the PTY
     ├── ClaudeUsageService.swift      # Claude API usage via OAuth
     ├── FontManager.swift             # Terminal font management
     ├── TipJarService.swift           # StoreKit 2 Tip Jar
@@ -177,9 +185,10 @@ tmux セッションはデタッチしても維持されるため、接続が切
 
 ### 主な機能
 
-- **tmux ワンタップ attach** — 最終アクティビティ順のセッション一覧から選んで即接続
+- **tmux ワンタップ attach** — 最終アクティビティ順のセッション一覧（画面のプレビュー・実行中のコマンド・ペインのタイトル付き）から選んで即接続
 - **Claude Usage モニター** — OAuth 経由で API 使用量（セッション / 週間）を確認
-- **Read モード** — スクロール・パン・ピンチズームでターミナル出力を閲覧、フォントサイズ調整可能
+- **Read モード** — tmux の履歴を最後まで遡って読める（画面幅で折り返し直し・色付き）。文字サイズ・ピンチ・折り返しの切り替え
+- **複数行入力** — 長い指示はひとまとまりの貼り付けとして送るので、改行で途中送信されない。送信せずに貼り付けだけもできる
 - **CJK 対応** — 日本語・中国語・韓国語が正しく表示される
 - **拡張キーボード** — Ctrl, Alt, Esc, Tab, 矢印キー + 複数行入力バー
 - **SSH 鍵認証** — デバイス上で Ed25519 鍵ペアを生成、Keychain に安全に保管

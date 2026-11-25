@@ -3,3 +3,6 @@ description: SSH Terminal for tmux & Claude Code
 theme: minima
 baseurl: /shinobi-term
 url: https://ie3jp.github.io
+
+exclude:
+  - plans

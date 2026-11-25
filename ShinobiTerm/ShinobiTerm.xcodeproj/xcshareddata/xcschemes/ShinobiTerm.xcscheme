@@ -39,6 +39,17 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "737507536C324F142D5F573C"
+               BuildableName = "ShinobiTermTests.xctest"
+               BlueprintName = "ShinobiTermTests"
+               ReferencedContainer = "container:ShinobiTerm.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

@@ -12,7 +12,7 @@ options:
 packages:
   SwiftTerm:
     url: https://github.com/migueldeicaza/SwiftTerm.git
-    branch: main
+    revision: d9e1c96186b863973d1e0053248b1fac5ba59b2e
   Citadel:
     url: https://github.com/orlandos-nl/Citadel.git
     branch: main
@@ -42,3 +42,18 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     scheme:
       storeKitConfiguration: ShinobiTerm/Resources/TipJar.storekit
+      testTargets:
+        - ShinobiTermTests
+  ShinobiTermTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - ShinobiTermTests
+    dependencies:
+      - target: ShinobiTerm
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.rettuce.shinobiterm.tests
+        CODE_SIGN_STYLE: Automatic

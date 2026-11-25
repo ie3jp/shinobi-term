@@ -7,22 +7,32 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00B68F7D3E995B6D641CCFEC /* TmuxCommandsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A718C3B106116EA0B4699131 /* TmuxCommandsTests.swift */; };
 		0CFEF3D7CD984CB14BBFA08A /* TipJarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16015A2EB410033BCAD906EE /* TipJarService.swift */; };
 		11C4DC91DB7823D380CD190E /* ExtraKeysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 997FCA12B10C25C9CB97B075 /* ExtraKeysView.swift */; };
 		12207A3BD8CCEDC47FB48765 /* SSHSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4772414CC65722C3C25D0860 /* SSHSession.swift */; };
+		12719097AE360BDD3849CCED /* PasteComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD4E165250B9E6E71C197B8 /* PasteComposer.swift */; };
 		18FA6FEA2CF3F4147095BADD /* ConnectionListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE26CC5BEAEC0333CAE50B50 /* ConnectionListView.swift */; };
+		1A826B303218860FA1A62186 /* TmuxSessionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49D263681454F1EF315FC921 /* TmuxSessionRow.swift */; };
 		1EE7A516D78A3BED75070F51 /* ConnectionProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC09A624D84D7692F5B348F4 /* ConnectionProfile.swift */; };
 		2061799C55A45E3F00365D9C /* TmuxService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14A73AD48083E16C271BE098 /* TmuxService.swift */; };
 		2A83F96C43778DEAD96242FD /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34A65AD0AFED47311E6D167B /* ContentView.swift */; };
 		2AEC83726A4F5873AF474E94 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D05DA878BE9BBDBF5ADE11 /* AppSettings.swift */; };
+		40BA99907F41E247E876B785 /* TmuxCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 319ACDC71A12A1AD4CA3444C /* TmuxCommands.swift */; };
+		42EB53E8F366BBA167EBC3C3 /* InputSender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6087B3FF9ED2A41B83BC0C10 /* InputSender.swift */; };
 		4587E7C39EF51DA7D869DEE7 /* SSHKeyManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AA8737EF39D1CBA6323DBA5 /* SSHKeyManagementView.swift */; };
 		496FEA0C6D28DA457C7AE2A1 /* Citadel in Frameworks */ = {isa = PBXBuildFile; productRef = CF897CAD1A8FFC1096C6E000 /* Citadel */; };
 		52D81917DC53FBE2A9D53A60 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 37B785A606C09CCDA9B1E1F6 /* PrivacyInfo.xcprivacy */; };
 		546F39CDFCEB1826F1EA852E /* SSHKeyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C4D1E369C2E5188E4ADB48D /* SSHKeyService.swift */; };
 		55276298D4BE98CA538FB35C /* ClaudeUsage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CC1C8DB21A88438C4C9292F /* ClaudeUsage.swift */; };
+		5A3DEF3580062C2B3E7DE926 /* TmuxSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21C9B4920D2D0938A7151B77 /* TmuxSession.swift */; };
+		63304ED71F287AD2CBA257EA /* PasteComposerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66BA78884A816658FB5AB586 /* PasteComposerTests.swift */; };
 		63B428D8E299375C4363E76E /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 130BFE3A60EBA7017FA548C6 /* KeychainService.swift */; };
+		66BA76E8D14042B308EF4617 /* ReadModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0D4AB26DD76F536E7EBB7D3 /* ReadModeView.swift */; };
 		6E646055AE492952F340D48A /* FontManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE1ACFCA9EE47CBFADEA7C38 /* FontManager.swift */; };
+		7CC37C04C53D811E261F57B0 /* ANSIText.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E42494B4D025D44AEEFFFF /* ANSIText.swift */; };
 		8681104EE542150DE06E81F3 /* TipJar.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 461A847203A8B33B6B03CD48 /* TipJar.storekit */; };
+		8C6FC17AC3309F227B766A9B /* ReadModeLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2304CCAABC6A0885836A0E /* ReadModeLoader.swift */; };
 		90B95D197C60CED6CB49D5BD /* ClaudeUsageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4A412D6DA4E45D4B3BE7583 /* ClaudeUsageService.swift */; };
 		92B9AE7BF6C93FEF441B83D2 /* TerminalContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E92AE15D41269F62CD134A9 /* TerminalContainerView.swift */; };
 		9451BFA8DDFD46C034D9E540 /* TmuxAttachView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6E8EEEA242FDA7536113AB6 /* TmuxAttachView.swift */; };
@@ -35,39 +45,60 @@
 		DECF66C31C111249A8C53428 /* SwiftTerm in Frameworks */ = {isa = PBXBuildFile; productRef = 88862A6E66F0F0C815DA5821 /* SwiftTerm */; };
 		EFFA651399AAD1D24145FBF0 /* ClaudeUsageOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7417D0DB82E500E44C4BB7A2 /* ClaudeUsageOverlayView.swift */; };
 		F445099755E698984D90E636 /* SSHConnectionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B06D7B66F4ACC72C1C01680B /* SSHConnectionManager.swift */; };
-		FBA5655772B24EDDC273CA23 /* ScrollOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDD42B063011793D6BDE0D9D /* ScrollOverlayView.swift */; };
+		FD718E8C5AD335F81DBF2FB4 /* ANSITextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5786F40F4D98275C379D3EE /* ANSITextTests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F155C2A773ED672E6C06A66B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7FCD242DA81EC0DE11771B8D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3BC5274FA8942DAC8BF55B03;
+			remoteInfo = ShinobiTerm;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		0DBC2F0DE456D723FB2E0A7B /* InputBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputBarView.swift; sourceTree = "<group>"; };
 		130BFE3A60EBA7017FA548C6 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
 		14A73AD48083E16C271BE098 /* TmuxService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TmuxService.swift; sourceTree = "<group>"; };
 		16015A2EB410033BCAD906EE /* TipJarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipJarService.swift; sourceTree = "<group>"; };
+		21A5989388E528AB20DBFEC8 /* ShinobiTermTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ShinobiTermTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		21C9B4920D2D0938A7151B77 /* TmuxSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TmuxSession.swift; sourceTree = "<group>"; };
 		26D05DA878BE9BBDBF5ADE11 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		2AD4E165250B9E6E71C197B8 /* PasteComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteComposer.swift; sourceTree = "<group>"; };
+		319ACDC71A12A1AD4CA3444C /* TmuxCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TmuxCommands.swift; sourceTree = "<group>"; };
 		34A65AD0AFED47311E6D167B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		37B785A606C09CCDA9B1E1F6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		3C4D1E369C2E5188E4ADB48D /* SSHKeyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHKeyService.swift; sourceTree = "<group>"; };
 		461A847203A8B33B6B03CD48 /* TipJar.storekit */ = {isa = PBXFileReference; path = TipJar.storekit; sourceTree = "<group>"; };
 		4772414CC65722C3C25D0860 /* SSHSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHSession.swift; sourceTree = "<group>"; };
+		49D263681454F1EF315FC921 /* TmuxSessionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TmuxSessionRow.swift; sourceTree = "<group>"; };
+		4C2304CCAABC6A0885836A0E /* ReadModeLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadModeLoader.swift; sourceTree = "<group>"; };
 		4E92AE15D41269F62CD134A9 /* TerminalContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalContainerView.swift; sourceTree = "<group>"; };
 		5AA8737EF39D1CBA6323DBA5 /* SSHKeyManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHKeyManagementView.swift; sourceTree = "<group>"; };
+		6087B3FF9ED2A41B83BC0C10 /* InputSender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputSender.swift; sourceTree = "<group>"; };
+		66BA78884A816658FB5AB586 /* PasteComposerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteComposerTests.swift; sourceTree = "<group>"; };
 		7417D0DB82E500E44C4BB7A2 /* ClaudeUsageOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeUsageOverlayView.swift; sourceTree = "<group>"; };
 		767D6F3E649FAFFF41ED5F9A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		911E4506E5EF95B0D878F11B /* ShinobiTerm.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ShinobiTerm.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		997FCA12B10C25C9CB97B075 /* ExtraKeysView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtraKeysView.swift; sourceTree = "<group>"; };
 		9CC1C8DB21A88438C4C9292F /* ClaudeUsage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeUsage.swift; sourceTree = "<group>"; };
 		A6E8EEEA242FDA7536113AB6 /* TmuxAttachView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TmuxAttachView.swift; sourceTree = "<group>"; };
+		A718C3B106116EA0B4699131 /* TmuxCommandsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TmuxCommandsTests.swift; sourceTree = "<group>"; };
 		B06D7B66F4ACC72C1C01680B /* SSHConnectionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHConnectionManager.swift; sourceTree = "<group>"; };
+		B0D4AB26DD76F536E7EBB7D3 /* ReadModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadModeView.swift; sourceTree = "<group>"; };
 		B4A412D6DA4E45D4B3BE7583 /* ClaudeUsageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeUsageService.swift; sourceTree = "<group>"; };
 		BF43333A82B53B852FA8F1D8 /* ShinobiTerminalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShinobiTerminalView.swift; sourceTree = "<group>"; };
 		CE11118F620376902A1388DE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CE1ACFCA9EE47CBFADEA7C38 /* FontManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontManager.swift; sourceTree = "<group>"; };
 		D5FBFC9C30A271871F6C06C6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		DD01480F5824FD40C9558B59 /* local.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = local.xcconfig; sourceTree = "<group>"; };
+		E5786F40F4D98275C379D3EE /* ANSITextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ANSITextTests.swift; sourceTree = "<group>"; };
 		E97F07970261788109324294 /* ShinobiTermApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShinobiTermApp.swift; sourceTree = "<group>"; };
 		EC3321521A940512BB919276 /* ConnectionFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionFormView.swift; sourceTree = "<group>"; };
-		EDD42B063011793D6BDE0D9D /* ScrollOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollOverlayView.swift; sourceTree = "<group>"; };
 		EE26CC5BEAEC0333CAE50B50 /* ConnectionListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionListView.swift; sourceTree = "<group>"; };
+		F8E42494B4D025D44AEEFFFF /* ANSIText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ANSIText.swift; sourceTree = "<group>"; };
 		FC09A624D84D7692F5B348F4 /* ConnectionProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionProfile.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -88,6 +119,7 @@
 			isa = PBXGroup;
 			children = (
 				911E4506E5EF95B0D878F11B /* ShinobiTerm.app */,
+				21A5989388E528AB20DBFEC8 /* ShinobiTermTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -97,6 +129,7 @@
 			children = (
 				D18D94AE448209E9E7ABCE82 /* ShinobiTerm */,
 				9B5BDB8885FAD084F9511CFF /* ShinobiTerm */,
+				E4BA6E24A3F44E62D9E6CF20 /* ShinobiTermTests */,
 				2F0CA063FD1E4ED4EAB56A64 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -104,13 +137,18 @@
 		6666155B5D5A8212EB93B0D5 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				F8E42494B4D025D44AEEFFFF /* ANSIText.swift */,
 				B4A412D6DA4E45D4B3BE7583 /* ClaudeUsageService.swift */,
 				CE1ACFCA9EE47CBFADEA7C38 /* FontManager.swift */,
+				6087B3FF9ED2A41B83BC0C10 /* InputSender.swift */,
 				130BFE3A60EBA7017FA548C6 /* KeychainService.swift */,
+				2AD4E165250B9E6E71C197B8 /* PasteComposer.swift */,
+				4C2304CCAABC6A0885836A0E /* ReadModeLoader.swift */,
 				B06D7B66F4ACC72C1C01680B /* SSHConnectionManager.swift */,
 				3C4D1E369C2E5188E4ADB48D /* SSHKeyService.swift */,
 				4772414CC65722C3C25D0860 /* SSHSession.swift */,
 				16015A2EB410033BCAD906EE /* TipJarService.swift */,
+				319ACDC71A12A1AD4CA3444C /* TmuxCommands.swift */,
 				14A73AD48083E16C271BE098 /* TmuxService.swift */,
 			);
 			path = Services;
@@ -124,12 +162,13 @@
 				EE26CC5BEAEC0333CAE50B50 /* ConnectionListView.swift */,
 				997FCA12B10C25C9CB97B075 /* ExtraKeysView.swift */,
 				0DBC2F0DE456D723FB2E0A7B /* InputBarView.swift */,
-				EDD42B063011793D6BDE0D9D /* ScrollOverlayView.swift */,
+				B0D4AB26DD76F536E7EBB7D3 /* ReadModeView.swift */,
 				D5FBFC9C30A271871F6C06C6 /* SettingsView.swift */,
 				BF43333A82B53B852FA8F1D8 /* ShinobiTerminalView.swift */,
 				5AA8737EF39D1CBA6323DBA5 /* SSHKeyManagementView.swift */,
 				4E92AE15D41269F62CD134A9 /* TerminalContainerView.swift */,
 				A6E8EEEA242FDA7536113AB6 /* TmuxAttachView.swift */,
+				49D263681454F1EF315FC921 /* TmuxSessionRow.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -149,6 +188,7 @@
 				26D05DA878BE9BBDBF5ADE11 /* AppSettings.swift */,
 				9CC1C8DB21A88438C4C9292F /* ClaudeUsage.swift */,
 				FC09A624D84D7692F5B348F4 /* ConnectionProfile.swift */,
+				21C9B4920D2D0938A7151B77 /* TmuxSession.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -167,6 +207,16 @@
 				8BADC8D892429016034F04F9 /* Views */,
 			);
 			path = ShinobiTerm;
+			sourceTree = "<group>";
+		};
+		E4BA6E24A3F44E62D9E6CF20 /* ShinobiTermTests */ = {
+			isa = PBXGroup;
+			children = (
+				E5786F40F4D98275C379D3EE /* ANSITextTests.swift */,
+				66BA78884A816658FB5AB586 /* PasteComposerTests.swift */,
+				A718C3B106116EA0B4699131 /* TmuxCommandsTests.swift */,
+			);
+			path = ShinobiTermTests;
 			sourceTree = "<group>";
 		};
 		ECDFF0431674C6FCC342E7B0 /* Resources */ = {
@@ -201,6 +251,24 @@
 			productReference = 911E4506E5EF95B0D878F11B /* ShinobiTerm.app */;
 			productType = "com.apple.product-type.application";
 		};
+		737507536C324F142D5F573C /* ShinobiTermTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F926718045B070DC178B654E /* Build configuration list for PBXNativeTarget "ShinobiTermTests" */;
+			buildPhases = (
+				4D5A8D2E78101339A04BC04B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				58BA325D00D483D1BBA6BE3D /* PBXTargetDependency */,
+			);
+			name = ShinobiTermTests;
+			packageProductDependencies = (
+			);
+			productName = ShinobiTermTests;
+			productReference = 21A5989388E528AB20DBFEC8 /* ShinobiTermTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -211,13 +279,14 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					3BC5274FA8942DAC8BF55B03 = {
-						DevelopmentTeam = VGVDSVNBZG;
+						ProvisioningStyle = Automatic;
+					};
+					737507536C324F142D5F573C = {
 						ProvisioningStyle = Automatic;
 					};
 				};
 			};
 			buildConfigurationList = 0683E7BBFEB6B61DC1844D52 /* Build configuration list for PBXProject "ShinobiTerm" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -231,10 +300,12 @@
 				CFDFAD2B4A506E393397989D /* XCRemoteSwiftPackageReference "SwiftTerm" */,
 			);
 			preferredProjectObjectVersion = 77;
+			productRefGroup = 2F0CA063FD1E4ED4EAB56A64 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				3BC5274FA8942DAC8BF55B03 /* ShinobiTerm */,
+				737507536C324F142D5F573C /* ShinobiTermTests */,
 			);
 		};
 /* End PBXProject section */
@@ -253,10 +324,21 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		4D5A8D2E78101339A04BC04B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FD718E8C5AD335F81DBF2FB4 /* ANSITextTests.swift in Sources */,
+				63304ED71F287AD2CBA257EA /* PasteComposerTests.swift in Sources */,
+				00B68F7D3E995B6D641CCFEC /* TmuxCommandsTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		61C7E06293DC7FCB6B6D7022 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7CC37C04C53D811E261F57B0 /* ANSIText.swift in Sources */,
 				2AEC83726A4F5873AF474E94 /* AppSettings.swift in Sources */,
 				55276298D4BE98CA538FB35C /* ClaudeUsage.swift in Sources */,
 				EFFA651399AAD1D24145FBF0 /* ClaudeUsageOverlayView.swift in Sources */,
@@ -268,25 +350,58 @@
 				11C4DC91DB7823D380CD190E /* ExtraKeysView.swift in Sources */,
 				6E646055AE492952F340D48A /* FontManager.swift in Sources */,
 				AA24F2A6FA7A6846681E0FF8 /* InputBarView.swift in Sources */,
+				42EB53E8F366BBA167EBC3C3 /* InputSender.swift in Sources */,
 				63B428D8E299375C4363E76E /* KeychainService.swift in Sources */,
+				12719097AE360BDD3849CCED /* PasteComposer.swift in Sources */,
+				8C6FC17AC3309F227B766A9B /* ReadModeLoader.swift in Sources */,
+				66BA76E8D14042B308EF4617 /* ReadModeView.swift in Sources */,
 				F445099755E698984D90E636 /* SSHConnectionManager.swift in Sources */,
 				4587E7C39EF51DA7D869DEE7 /* SSHKeyManagementView.swift in Sources */,
 				546F39CDFCEB1826F1EA852E /* SSHKeyService.swift in Sources */,
 				12207A3BD8CCEDC47FB48765 /* SSHSession.swift in Sources */,
-				FBA5655772B24EDDC273CA23 /* ScrollOverlayView.swift in Sources */,
 				AD67D1388B126606BEBB95D6 /* SettingsView.swift in Sources */,
 				A513B7E3EE94DFB9DBCA4976 /* ShinobiTermApp.swift in Sources */,
 				DBD3F4BC548BAFD7F481D7EC /* ShinobiTerminalView.swift in Sources */,
 				92B9AE7BF6C93FEF441B83D2 /* TerminalContainerView.swift in Sources */,
 				0CFEF3D7CD984CB14BBFA08A /* TipJarService.swift in Sources */,
 				9451BFA8DDFD46C034D9E540 /* TmuxAttachView.swift in Sources */,
+				40BA99907F41E247E876B785 /* TmuxCommands.swift in Sources */,
 				2061799C55A45E3F00365D9C /* TmuxService.swift in Sources */,
+				5A3DEF3580062C2B3E7DE926 /* TmuxSession.swift in Sources */,
+				1A826B303218860FA1A62186 /* TmuxSessionRow.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		58BA325D00D483D1BBA6BE3D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3BC5274FA8942DAC8BF55B03 /* ShinobiTerm */;
+			targetProxy = F155C2A773ED672E6C06A66B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		44DA0FE17679DB500D908E21 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rettuce.shinobiterm.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ShinobiTerm.app/ShinobiTerm";
+			};
+			name = Release;
+		};
 		6884FB64B2A85A10585071E4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -432,6 +547,25 @@
 			};
 			name = Debug;
 		};
+		F1301329FE7AD207BE4DBACE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rettuce.shinobiterm.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ShinobiTerm.app/ShinobiTerm";
+			};
+			name = Debug;
+		};
 		F51CF2FA9DEDC8DA1B32A9B2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = DD01480F5824FD40C9558B59 /* local.xcconfig */;
@@ -475,6 +609,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		F926718045B070DC178B654E /* Build configuration list for PBXNativeTarget "ShinobiTermTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1301329FE7AD207BE4DBACE /* Debug */,
+				44DA0FE17679DB500D908E21 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -490,8 +633,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/migueldeicaza/SwiftTerm.git";
 			requirement = {
-				branch = main;
-				kind = branch;
+				kind = revision;
+				revision = d9e1c96186b863973d1e0053248b1fac5ba59b2e;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

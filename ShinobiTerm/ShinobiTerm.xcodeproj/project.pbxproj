@@ -646,8 +646,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Wellz26/swift-nio-ssh.git";
 			requirement = {
-				kind = exactVersion;
-				version = 0.3.7;
+				kind = revision;
+				revision = d88989f3d3bb1dfb2a38ce4af598afbf7fc3095c;
 			};
 		};
 		CFDFAD2B4A506E393397989D /* XCRemoteSwiftPackageReference "SwiftTerm" */ = {

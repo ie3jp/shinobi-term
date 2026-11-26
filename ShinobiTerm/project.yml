@@ -12,7 +12,7 @@ options:
 packages:
   SwiftTerm:
     url: https://github.com/migueldeicaza/SwiftTerm.git
-    revision: 7691f85b222a67a66b58499e1b2647443cf0dda7
+    revision: bc7dc13fa502e8735204650d1e65dc131791ebdd
   Citadel:
     url: https://github.com/orlandos-nl/Citadel.git
     revision: ae8562f895de06ccb86fdb1cbb65fd99c8976e12

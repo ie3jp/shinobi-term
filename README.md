@@ -103,6 +103,8 @@ xcodegen generate
 xcodebuild -scheme ShinobiTerm -destination 'platform=iOS Simulator,name=iPhone 16' build
 ```
 
+SwiftTerm ships a build tool plugin (`SwiftTermBuildInfoPlugin`, which writes its own Git commit into a generated source file). The first build stops with "must be enabled before it can be used": open the project in Xcode, click that error in the Issue navigator, and choose **Trust & Enable**. Command-line builds work after that.
+
 Tests:
 
 ```bash

@@ -5,11 +5,13 @@ import NIO
 enum RemoteExecError: LocalizedError {
     case notConnected
     case unexpectedOutput
+    case transcriptUnavailable
 
     var errorDescription: String? {
         switch self {
         case .notConnected: return "SSH connection is not open"
         case .unexpectedOutput: return "unexpected output from tmux"
+        case .transcriptUnavailable: return "Claude Code transcript is no longer available"
         }
     }
 }
@@ -51,6 +53,12 @@ struct TmuxService {
             throw RemoteExecError.unexpectedOutput
         }
         return capture
+    }
+
+    @MainActor
+    static func claudeTranscript(target: String, before: Int, session: SSHSession) async throws -> ClaudeTranscriptPage? {
+        let output = try await session.run(ClaudeTranscript.command(target: target, before: before))
+        return ClaudeTranscript.parse(output)
     }
 
     static func attachCommand(sessionName: String) -> String {

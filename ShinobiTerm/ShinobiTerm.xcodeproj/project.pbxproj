@@ -30,13 +30,16 @@
 		63B428D8E299375C4363E76E /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 130BFE3A60EBA7017FA548C6 /* KeychainService.swift */; };
 		66BA76E8D14042B308EF4617 /* ReadModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0D4AB26DD76F536E7EBB7D3 /* ReadModeView.swift */; };
 		6E646055AE492952F340D48A /* FontManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE1ACFCA9EE47CBFADEA7C38 /* FontManager.swift */; };
+		717CC0EB31D138D73A3FA163 /* ClaudeTranscript.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86821F9429AECFCA904D2C5F /* ClaudeTranscript.swift */; };
 		7CC37C04C53D811E261F57B0 /* ANSIText.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E42494B4D025D44AEEFFFF /* ANSIText.swift */; };
 		8681104EE542150DE06E81F3 /* TipJar.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 461A847203A8B33B6B03CD48 /* TipJar.storekit */; };
 		8C6FC17AC3309F227B766A9B /* ReadModeLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2304CCAABC6A0885836A0E /* ReadModeLoader.swift */; };
 		90B95D197C60CED6CB49D5BD /* ClaudeUsageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4A412D6DA4E45D4B3BE7583 /* ClaudeUsageService.swift */; };
 		92B9AE7BF6C93FEF441B83D2 /* TerminalContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E92AE15D41269F62CD134A9 /* TerminalContainerView.swift */; };
 		9451BFA8DDFD46C034D9E540 /* TmuxAttachView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6E8EEEA242FDA7536113AB6 /* TmuxAttachView.swift */; };
+		A49B0E3C71058A51E7F626EF /* ClaudeTranscriptTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 904DFD87564B8C24CC26AA4A /* ClaudeTranscriptTests.swift */; };
 		A513B7E3EE94DFB9DBCA4976 /* ShinobiTermApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E97F07970261788109324294 /* ShinobiTermApp.swift */; };
+		A66C8358D254CBF82A628578 /* ClaudeTranscriptScript.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17B8D31493A6D6259CDB7CF4 /* ClaudeTranscriptScript.swift */; };
 		AA24F2A6FA7A6846681E0FF8 /* InputBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DBC2F0DE456D723FB2E0A7B /* InputBarView.swift */; };
 		AD67D1388B126606BEBB95D6 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5FBFC9C30A271871F6C06C6 /* SettingsView.swift */; };
 		C7D96C3496C225E6D4891E13 /* ConnectionFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3321521A940512BB919276 /* ConnectionFormView.swift */; };
@@ -63,6 +66,7 @@
 		130BFE3A60EBA7017FA548C6 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
 		14A73AD48083E16C271BE098 /* TmuxService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TmuxService.swift; sourceTree = "<group>"; };
 		16015A2EB410033BCAD906EE /* TipJarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipJarService.swift; sourceTree = "<group>"; };
+		17B8D31493A6D6259CDB7CF4 /* ClaudeTranscriptScript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeTranscriptScript.swift; sourceTree = "<group>"; };
 		21A5989388E528AB20DBFEC8 /* ShinobiTermTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ShinobiTermTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		21C9B4920D2D0938A7151B77 /* TmuxSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TmuxSession.swift; sourceTree = "<group>"; };
 		26D05DA878BE9BBDBF5ADE11 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
@@ -81,6 +85,8 @@
 		66BA78884A816658FB5AB586 /* PasteComposerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteComposerTests.swift; sourceTree = "<group>"; };
 		7417D0DB82E500E44C4BB7A2 /* ClaudeUsageOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeUsageOverlayView.swift; sourceTree = "<group>"; };
 		767D6F3E649FAFFF41ED5F9A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		86821F9429AECFCA904D2C5F /* ClaudeTranscript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeTranscript.swift; sourceTree = "<group>"; };
+		904DFD87564B8C24CC26AA4A /* ClaudeTranscriptTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeTranscriptTests.swift; sourceTree = "<group>"; };
 		911E4506E5EF95B0D878F11B /* ShinobiTerm.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ShinobiTerm.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		997FCA12B10C25C9CB97B075 /* ExtraKeysView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtraKeysView.swift; sourceTree = "<group>"; };
 		9CC1C8DB21A88438C4C9292F /* ClaudeUsage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeUsage.swift; sourceTree = "<group>"; };
@@ -138,6 +144,8 @@
 			isa = PBXGroup;
 			children = (
 				F8E42494B4D025D44AEEFFFF /* ANSIText.swift */,
+				86821F9429AECFCA904D2C5F /* ClaudeTranscript.swift */,
+				17B8D31493A6D6259CDB7CF4 /* ClaudeTranscriptScript.swift */,
 				B4A412D6DA4E45D4B3BE7583 /* ClaudeUsageService.swift */,
 				CE1ACFCA9EE47CBFADEA7C38 /* FontManager.swift */,
 				6087B3FF9ED2A41B83BC0C10 /* InputSender.swift */,
@@ -213,6 +221,7 @@
 			isa = PBXGroup;
 			children = (
 				E5786F40F4D98275C379D3EE /* ANSITextTests.swift */,
+				904DFD87564B8C24CC26AA4A /* ClaudeTranscriptTests.swift */,
 				66BA78884A816658FB5AB586 /* PasteComposerTests.swift */,
 				A718C3B106116EA0B4699131 /* TmuxCommandsTests.swift */,
 			);
@@ -329,6 +338,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FD718E8C5AD335F81DBF2FB4 /* ANSITextTests.swift in Sources */,
+				A49B0E3C71058A51E7F626EF /* ClaudeTranscriptTests.swift in Sources */,
 				63304ED71F287AD2CBA257EA /* PasteComposerTests.swift in Sources */,
 				00B68F7D3E995B6D641CCFEC /* TmuxCommandsTests.swift in Sources */,
 			);
@@ -340,6 +350,8 @@
 			files = (
 				7CC37C04C53D811E261F57B0 /* ANSIText.swift in Sources */,
 				2AEC83726A4F5873AF474E94 /* AppSettings.swift in Sources */,
+				717CC0EB31D138D73A3FA163 /* ClaudeTranscript.swift in Sources */,
+				A66C8358D254CBF82A628578 /* ClaudeTranscriptScript.swift in Sources */,
 				55276298D4BE98CA538FB35C /* ClaudeUsage.swift in Sources */,
 				EFFA651399AAD1D24145FBF0 /* ClaudeUsageOverlayView.swift in Sources */,
 				90B95D197C60CED6CB49D5BD /* ClaudeUsageService.swift in Sources */,

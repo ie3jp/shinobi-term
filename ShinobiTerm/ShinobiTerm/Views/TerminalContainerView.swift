@@ -174,8 +174,11 @@ struct TerminalContainerView: View {
         guard isReadMode else { return }
         isInputFocused = false
         Task {
-            let target = await activeTmuxTarget()
-            readLoader.start(source: target.map { .tmux(target: $0) } ?? .terminal)
+            if let target = await activeTmuxTarget() {
+                readLoader.start(tmuxTarget: target)
+            } else {
+                readLoader.start(source: .terminal)
+            }
         }
     }
 

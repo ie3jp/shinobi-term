@@ -16,7 +16,7 @@ final class TmuxCommandsTests: XCTestCase {
         XCTAssertTrue(command.hasPrefix("bash -lc '"))
         XCTAssertTrue(command.contains("capture-pane -p -e -J -S -1000 -t "))
         XCTAssertTrue(command.contains("display-message -p -t "))
-        XCTAssertTrue(command.contains("#{history_size}@@#{history_limit}"))
+        XCTAssertTrue(command.contains("#{history_size}@@#{history_limit}@@#{alternate_on}"))
         XCTAssertTrue(command.contains("=it'\\''\\'\\'''\\''s:"))
     }
 
@@ -67,11 +67,17 @@ final class TmuxCommandsTests: XCTestCase {
     }
 
     func testParseCaptureReadsHistoryInfoAndTrimsTrailingBlankLines() {
-        let output = "39@@2000\n\u{1B}[31mline 1\u{1B}[39m\nline 2\n\u{1B}[0m   \n\n"
+        let output = "39@@2000@@0\n\u{1B}[31mline 1\u{1B}[39m\nline 2\n\u{1B}[0m   \n\n"
         let capture = TmuxCommands.parseCapture(output)
         XCTAssertEqual(capture?.historySize, 39)
         XCTAssertEqual(capture?.historyLimit, 2000)
+        XCTAssertEqual(capture?.isAlternateScreen, false)
         XCTAssertEqual(capture?.lines, ["\u{1B}[31mline 1\u{1B}[39m", "line 2"])
+    }
+
+    func testParseCaptureReadsAlternateScreen() {
+        XCTAssertEqual(TmuxCommands.parseCapture("3@@2000@@1\nscreen\n")?.isAlternateScreen, true)
+        XCTAssertNil(TmuxCommands.parseCapture("3@@2000\nscreen\n"))
     }
 
     func testParseCaptureRejectsMissingPane() {

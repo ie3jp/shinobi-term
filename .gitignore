@@ -23,6 +23,9 @@ xcuserdata/
 .swiftpm/
 Package.resolved
 
+# Python
+__pycache__/
+
 # Xcode build output (XcodeGen projects build inside project dir)
 **/build/
 

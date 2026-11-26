@@ -92,6 +92,14 @@ struct ReadModeView: View {
     }
 
     private var startOfHistoryLabel: String {
+        switch loader.source {
+        case .claude:
+            return "── start of conversation ──"
+        case .tmux where loader.isAlternateScreen:
+            return "── full-screen app: tmux keeps no scrollback ──"
+        default:
+            break
+        }
         if let limit = loader.historyLimit {
             return "── start of history (history-limit \(limit)) ──"
         }
@@ -136,6 +144,18 @@ struct ReadModeView: View {
                 }
                 .accessibilityLabel(wrapLines ? "Wrap lines: on" : "Wrap lines: off")
 
+                if loader.hasTranscript {
+                    Button {
+                        loader.toggleClaudeView()
+                    } label: {
+                        Image(systemName: isShowingConversation ? "text.bubble" : "terminal")
+                            .font(.system(size: 14))
+                            .foregroundStyle(isShowingConversation ? Color("greenPrimary") : Color("textPrimary"))
+                            .frame(width: 28, height: 28)
+                    }
+                    .accessibilityLabel(isShowingConversation ? "Show screen" : "Show conversation")
+                }
+
                 controlButton("arrow.down.to.line", enabled: !loader.isLoading) {
                     loader.refresh()
                 }
@@ -146,6 +166,11 @@ struct ReadModeView: View {
         .padding(.vertical, 8)
         .background(.ultraThinMaterial)
         .cornerRadius(12)
+    }
+
+    private var isShowingConversation: Bool {
+        if case .claude = loader.source { return true }
+        return false
     }
 
     private var divider: some View {

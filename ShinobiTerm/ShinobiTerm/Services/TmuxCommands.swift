@@ -15,6 +15,7 @@ enum ShellQuote {
 struct TmuxCapture: Equatable {
     let historySize: Int
     let historyLimit: Int
+    let isAlternateScreen: Bool
     let lines: [String]
 }
 
@@ -59,7 +60,7 @@ enum TmuxCommands {
 
     static func capture(target: String, historyLines: Int) -> String {
         let quotedTarget = ShellQuote.single(target)
-        let info = ShellQuote.single("#{history_size}\(fieldSeparator)#{history_limit}")
+        let info = ShellQuote.single("#{history_size}\(fieldSeparator)#{history_limit}\(fieldSeparator)#{alternate_on}")
         let script = "tmux display-message -p -t \(quotedTarget) \(info)"
             + " && tmux capture-pane -p -e -J -S -\(max(0, historyLines)) -t \(quotedTarget)"
         return ShellQuote.loginShell(script)
@@ -109,7 +110,7 @@ enum TmuxCommands {
         var lines = output.components(separatedBy: "\n")
         guard !lines.isEmpty else { return nil }
         let info = lines.removeFirst().components(separatedBy: fieldSeparator)
-        guard info.count == 2,
+        guard info.count == 3,
               let historySize = Int(info[0].trimmingCharacters(in: .whitespaces)),
               let historyLimit = Int(info[1].trimmingCharacters(in: .whitespaces))
         else { return nil }
@@ -117,7 +118,12 @@ enum TmuxCommands {
         while let last = lines.last, ANSIStripper.strip(last).trimmingCharacters(in: .whitespaces).isEmpty {
             lines.removeLast()
         }
-        return TmuxCapture(historySize: historySize, historyLimit: historyLimit, lines: lines)
+        return TmuxCapture(
+            historySize: historySize,
+            historyLimit: historyLimit,
+            isAlternateScreen: info[2].trimmingCharacters(in: .whitespaces) == "1",
+            lines: lines
+        )
     }
 
     static func lastNonBlankLines(_ lines: [String], count: Int) -> [String] {

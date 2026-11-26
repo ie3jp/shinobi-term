@@ -179,7 +179,7 @@ struct ConnectionListView: View {
                     Text(profile.name)
                         .font(.system(size: 15, weight: .semibold, design: .monospaced))
                         .foregroundStyle(Color("textPrimary"))
-                    Text("\(profile.username)@\(profile.hostname):\(profile.port)")
+                    Text(verbatim: "\(profile.username)@\(profile.hostname):\(profile.port)")
                         .font(.system(size: 12, design: .monospaced))
                         .foregroundStyle(Color("textMuted"))
                 }

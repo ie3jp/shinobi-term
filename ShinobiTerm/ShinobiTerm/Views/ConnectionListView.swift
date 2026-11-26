@@ -76,6 +76,11 @@ struct ConnectionListView: View {
 
     private var navBar: some View {
         HStack {
+            Image("Logo")
+                .resizable()
+                .frame(width: 28, height: 28)
+                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                .accessibilityHidden(true)
             Text("shinobi_term")
                 .font(.system(size: 20, weight: .bold, design: .monospaced))
                 .foregroundStyle(.white)

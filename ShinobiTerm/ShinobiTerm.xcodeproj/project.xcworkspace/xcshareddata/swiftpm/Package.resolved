@@ -90,14 +90,6 @@
       }
     },
     {
-      "identity" : "swift-subprocess",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/swiftlang/swift-subprocess",
-      "state" : {
-        "revision" : "426790f3f24afa60b418450da0afaa20a8b3bdd4"
-      }
-    },
-    {
       "identity" : "swift-system",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-system.git",
@@ -111,7 +103,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/migueldeicaza/SwiftTerm.git",
       "state" : {
-        "revision" : "d9e1c96186b863973d1e0053248b1fac5ba59b2e"
+        "revision" : "7691f85b222a67a66b58499e1b2647443cf0dda7"
       }
     }
   ],

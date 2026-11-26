@@ -97,6 +97,7 @@ Install [Tailscale](https://tailscale.com/) on both Mac and iPhone. Use the Tail
 
 ```bash
 brew install xcodegen
+xcodebuild -downloadComponent MetalToolchain   # SwiftTerm ships Metal shaders
 cd ShinobiTerm
 xcodegen generate
 xcodebuild -scheme ShinobiTerm -destination 'platform=iOS Simulator,name=iPhone 16' build

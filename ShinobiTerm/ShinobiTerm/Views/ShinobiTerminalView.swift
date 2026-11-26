@@ -65,7 +65,7 @@ struct ShinobiTerminalView: UIViewRepresentable {
 
         terminalView.terminalDelegate = context.coordinator
         if autoFocus {
-            terminalView.becomeFirstResponder()
+            _ = terminalView.becomeFirstResponder()
         }
 
         context.coordinator.terminalView = terminalView

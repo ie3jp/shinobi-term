@@ -655,7 +655,7 @@
 			repositoryURL = "https://github.com/migueldeicaza/SwiftTerm.git";
 			requirement = {
 				kind = revision;
-				revision = d9e1c96186b863973d1e0053248b1fac5ba59b2e;
+				revision = 7691f85b222a67a66b58499e1b2647443cf0dda7;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
